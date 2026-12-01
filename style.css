@@ -1,0 +1,1580 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+/* CORE PALETTE
+   The deck has two deliberate visual layers:
+   1) a warm, light presentation canvas with readable aubergine text;
+   2) explicit dark terminal/system views for inspectable technical artefacts.
+*/
+:root {
+  --ubuntu-orange: #E95420;
+  --ubuntu-orange-dark: #C7461A;
+  --ubuntu-aubergine: #2C001E;
+  --ubuntu-aubergine-soft: #5E2750;
+
+  /* outer frame */
+  --deck-bg-top: #f7f4f0;
+  --deck-bg-bottom: #f3eee9;
+
+  /* ordinary light surfaces */
+  --surface-bg: #f8f2ec;
+  --surface-bg-strong: #fffaf6;
+  --surface-border: #cdbdc1;
+  --surface-shadow: 0 8px 24px rgba(44, 0, 30, 0.09);
+  --surface-border-strong: #a9959d;
+  --surface-accent-bg: #fff0e7;
+
+  /* terminal / system view: deliberately opaque dark artefacts */
+  --terminal-bg: #2c001e;
+  --terminal-titlebar-bg: #39343a;
+  --terminal-border: rgba(255, 255, 255, 0.16);
+  --terminal-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
+  --terminal-dot-muted: #6e6870;
+
+  /* compatibility aliases used by existing component styles */
+  --panel-bg: var(--surface-bg);
+  --panel-bg-strong: var(--surface-bg-strong);
+  --panel-border: var(--surface-border);
+  --panel-shadow: var(--surface-shadow);
+  --titlebar-bg: var(--terminal-titlebar-bg);
+  --titlebar-border: rgba(255, 255, 255, 0.08);
+  --titlebar-text-color: #ffffff;
+
+  /* technical artefact text */
+  --text-main: #f4e9ef;
+  --text-soft: #d6c7cf;
+  --text-dim: #bcaeb6;
+  --link: #a83f1d;
+  --code-bg: #f0e7e0;
+
+  /* normal light-theme text and accent colours */
+  --light-text: #2c001e;
+  --light-text-soft: #5e4b57;
+  --light-text-muted: #5e4b57;
+  --accent-ink: #a33d1c;
+  --accent-ink-strong: #8d3216;
+}
+
+/* whole deck background */
+html,
+body,
+#app,
+.slidev-page {
+  font-family: 'Ubuntu', sans-serif;
+  background: linear-gradient(180deg, var(--deck-bg-top) 0%, var(--deck-bg-bottom) 100%);
+}
+
+/* Ordinary slides stay light; dark technical surfaces are nested artefacts. */
+.slidev-layout {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 2rem;
+  overflow: hidden;
+
+  color: var(--ubuntu-aubergine);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Existing markup uses .ubuntu-window as the main content wrapper. */
+.ubuntu-window {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.ubuntu-window > *:first-child {
+  margin-top: 0;
+}
+
+.ubuntu-window svg {
+  margin-top: 0.75rem;
+}
+
+.ubuntu-window::before,
+.ubuntu-window::after {
+  content: none;
+}
+
+/* Optional compatibility modifier: if a slide genuinely needs the old
+   full-surface terminal treatment, add class="ubuntu-window terminal-mode".
+   Prefer a nested .terminal-card for new slides. */
+.ubuntu-window.terminal-mode {
+  padding: 3.2rem 2rem 2rem;
+  overflow: hidden;
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border);
+  border-radius: 12px;
+  box-shadow: var(--terminal-shadow);
+}
+
+.ubuntu-window.terminal-mode::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 34px;
+  display: block;
+  background: var(--terminal-titlebar-bg);
+  border-bottom: 1px solid var(--titlebar-border);
+}
+
+.ubuntu-window.terminal-mode::after {
+  content: "dev@robot:~/ros_ws";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--titlebar-text-color);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+/* headings */
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout h4,
+.slidev-layout p,
+.slidev-layout li,
+.slidev-layout td,
+.slidev-layout th,
+.slidev-layout blockquote,
+.slidev-layout strong {
+  color: var(--ubuntu-aubergine);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.slidev-layout h1 {
+  margin-top: 0;
+  margin-bottom: 0.7em;
+  display: inline-block;
+  border-bottom: 3px solid var(--ubuntu-orange);
+  padding-bottom: 0.15em;
+}
+
+.slidev-layout.text-center h1,
+.slidev-layout.text-center h2,
+.slidev-layout.text-center h3,
+.slidev-layout.text-center h4,
+.slidev-layout.text-center p,
+.slidev-layout.text-center li,
+.slidev-layout.text-center > div {
+  color: var(--ubuntu-aubergine);
+}
+
+/* Accent a word or short phrase without changing the overall visual rhythm. */
+.accent,
+.slidev-layout .accent {
+  color: var(--accent-ink) !important;
+}
+
+/* Slidev's orange utility shades are too pale on the light canvas. Keep
+   orange as a readable accent while preserving the dark technical palette
+   through the explicit terminal/graph selectors below. */
+.slidev-layout .text-orange-200,
+.slidev-layout .text-orange-300 {
+  color: var(--accent-ink) !important;
+}
+
+/* headings and text inside windows */
+.slidev-layout .ubuntu-window h1,
+.slidev-layout .ubuntu-window h2,
+.slidev-layout .ubuntu-window h3,
+.slidev-layout .ubuntu-window h4,
+.slidev-layout .ubuntu-window p,
+.slidev-layout .ubuntu-window li,
+.slidev-layout .ubuntu-window td,
+.slidev-layout .ubuntu-window th,
+.slidev-layout .ubuntu-window blockquote,
+.slidev-layout .ubuntu-window strong {
+  color: var(--ubuntu-aubergine);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.slidev-layout .ubuntu-window h1 {
+  margin-top: 0;
+  border-bottom: 3px solid var(--ubuntu-orange);
+  display: inline-block;
+  padding-bottom: 0.15em;
+  margin-bottom: 0.7em;
+}
+
+/* Technical artefacts opt back into light-on-dark text. This is explicit so
+   the former .ubuntu-window inheritance cannot leak into terminals. */
+.slidev-layout .terminal-card h1,
+.slidev-layout .terminal-card h2,
+.slidev-layout .terminal-card h3,
+.slidev-layout .terminal-card h4,
+.slidev-layout .terminal-card p,
+.slidev-layout .terminal-card li,
+.slidev-layout .terminal-card strong,
+.slidev-layout .terminal-card td,
+.slidev-layout .terminal-card th,
+.slidev-layout .terminal-card blockquote,
+.slidev-layout .terminal-card pre,
+.slidev-layout .terminal-card code,
+.slidev-layout .system-view h1,
+.slidev-layout .system-view h2,
+.slidev-layout .system-view h3,
+.slidev-layout .system-view h4,
+.slidev-layout .system-view p,
+.slidev-layout .system-view li,
+.slidev-layout .system-view strong,
+.slidev-layout .system-view td,
+.slidev-layout .system-view th,
+.slidev-layout .system-view blockquote {
+  color: var(--text-main);
+}
+
+
+/* .ubuntu-window h1, */
+/* .ubuntu-window h2, */
+/* .ubuntu-window h3, */
+/* .ubuntu-window h4, */
+/* .ubuntu-window p, */
+/* .ubuntu-window li, */
+/* .ubuntu-window td, */
+/* .ubuntu-window th, */
+/* .ubuntu-window blockquote, */
+/* .ubuntu-window strong { */
+/*   color: var(--text-main); */
+/*   font-weight: 500; */
+/*   letter-spacing: 0; */
+/* } */
+/**/
+/* .slidev-layout h1, */
+/* .slidev-layout h2, */
+/* .slidev-layout h3, */
+/* .slidev-layout h4 { */
+/*   color: var(--ubuntu-aubergine); */
+/*   font-weight: 500; */
+/*   letter-spacing: 0; */
+/* } */
+/**/
+/* .slidev-layout h1 { */
+/**/
+/*   margin-top: 0; */
+/*   border-bottom: 3px solid var(--ubuntu-orange); */
+/*   display: inline-block; */
+/*   padding-bottom: 0.15em; */
+/*   margin-bottom: 0.7em; */
+/* } */
+
+/* body text */
+.slidev-layout p,
+.slidev-layout li,
+.slidev-layout td,
+.slidev-layout th,
+.slidev-layout blockquote {
+  color: var(--ubuntu-aubergine);
+  line-height: 1.5;
+}
+
+.slidev-layout strong {
+  color: var(--ubuntu-aubergine);
+  font-weight: 700;
+}
+
+.slidev-layout a {
+  color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+/* code */
+code {
+  background: rgba(44, 0, 30, 0.08) !important;
+  color: var(--ubuntu-aubergine) !important;
+  border-radius: 3px;
+  padding: 0.04rem 0.18rem;
+  box-decoration-break: clone;
+}
+
+.slidev-layout .terminal-card code {
+  background: transparent !important;
+  color: var(--text-main) !important;
+}
+
+pre {
+  background: var(--panel-bg-strong);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+}
+
+pre code,
+.shiki code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+pre,
+.shiki {
+  background: var(--panel-bg-strong) !important;
+  color: var(--text-main) !important;
+}
+
+/* catch all code headers */
+.shiki-header,
+pre + .shiki-header,
+.slidev-code-header {
+  background: var(--titlebar-bg) !important;
+  border-bottom: 1px solid var(--titlebar-border) !important;
+  color: var(--text-soft) !important;
+}
+
+/* tables */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--panel-bg-strong);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid #dfd2d0;
+}
+
+th {
+  background: var(--surface-accent-bg);
+  color: var(--light-text);
+  text-align: left;
+}
+
+/* blockquotes */
+blockquote {
+  background: var(--panel-bg-strong);
+  border-left: 5px solid var(--ubuntu-orange);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+/* subtle system-view controls */
+button,
+.btn,
+a.button {
+  font-family: 'Ubuntu', sans-serif;
+  color: var(--light-text);
+  background: var(--surface-bg-strong);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 0.38rem 0.85rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+  text-decoration: none;
+}
+
+button:hover,
+.btn:hover,
+a.button:hover {
+  background: var(--surface-accent-bg);
+}
+
+/* bullets */
+.slidev-layout ul li::marker {
+  color: var(--ubuntu-orange);
+}
+
+/* 'hand-drawn' annotations */
+.draw-circle {
+  stroke-dasharray: 754;
+  stroke-dashoffset: 754;
+}
+
+.slidev-vclick-current .draw-circle {
+  animation: draw 1s ease forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.annotation-card {
+  background: rgba(44, 0, 30, 0.92);
+  color: #f4e9ef;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.annotation-card-title,
+.annotation-card-body {
+  margin: 0;
+  color: var(--text-main);
+  white-space: normal;
+}
+
+.annotation-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.annotation-card-body {
+  padding-top: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+
+.annotation-fade {
+  opacity: 1;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* when active (Slidev adds this class) */
+.slidev-vclick-current .annotation-fade {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ROSCon presentation primitives */
+.evidence-chip,
+.evidence-card,
+.remaining-card,
+.question-card,
+.probe-option,
+.controller-card,
+.summary-cell {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 3px 10px rgba(44, 0, 30, 0.045);
+}
+
+.evidence-chip strong,
+.evidence-card h3,
+.question-card,
+.probe-option h3,
+.controller-card h2,
+.summary-cell strong {
+  color: var(--light-text);
+}
+
+.evidence-chip span,
+.evidence-card p,
+.remaining-card,
+.remaining-card p,
+.question-card p,
+.probe-option p,
+.controller-card p,
+.summary-cell span {
+  color: var(--light-text-soft);
+}
+
+.remaining-card .text-2xl,
+.remaining-card strong {
+  color: var(--light-text);
+}
+
+.card-kicker {
+  color: var(--accent-ink-strong);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.warn-card {
+  border: 1px solid #d88d6c;
+  background: var(--surface-accent-bg);
+}
+
+.terminal-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--terminal-border);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      ellipse at top center,
+      rgba(255,255,255,0.025) 0%,
+      rgba(0,0,0,0.02) 100%
+    ),
+    var(--terminal-bg);
+  box-shadow: var(--terminal-shadow);
+}
+
+.terminal-title {
+  position: relative;
+  min-height: 2.25rem;
+  box-sizing: border-box;
+  padding: 0.6rem 4.25rem;
+  border-bottom: 1px solid var(--titlebar-border);
+  background: var(--terminal-titlebar-bg);
+  color: var(--text-soft);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Familiar terminal controls, deliberately subtle. */
+.terminal-title::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  width: 0.56rem;
+  height: 0.56rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--ubuntu-orange);
+  box-shadow:
+    0.9rem 0 0 var(--terminal-dot-muted),
+    1.8rem 0 0 var(--terminal-dot-muted);
+}
+
+.terminal-card pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent !important;
+}
+
+.code-artifact-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.code-artifact {
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.terminal-card .slidev-code-wrapper {
+  width: 100%;
+  margin: 0 !important;
+}
+
+.terminal-card .slidev-code {
+  padding: 0.9rem 1.4rem !important;
+  color: var(--text-main) !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
+  font-size: 0.88rem !important;
+  line-height: 1.22 !important;
+  white-space: pre;
+  overflow-x: auto;
+  background: transparent !important;
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.compact-code-artifact .slidev-code {
+  padding: 0.1rem 1.1rem !important;
+  font-size: 0.8rem !important;
+  line-height: 1.05 !important;
+}
+
+.code-artifact-caption {
+  width: min(100%, 960px);
+  margin: 0.8rem auto 0;
+  text-align: center;
+  color: var(--light-text-soft) !important;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.flow-node,
+.stage-box,
+.summary-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  gap: 0.3rem;
+}
+
+.flow-node,
+.stage-box {
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--surface-bg);
+}
+
+.flow-arrow {
+  color: var(--ubuntu-orange);
+  font-size: 2rem;
+}
+
+.stage-box span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--ubuntu-orange);
+  color: #fff;
+  font-weight: 700;
+}
+
+.stage-box strong,
+.stage-box small,
+.summary-cell strong,
+.summary-cell span {
+  display: block;
+}
+
+.stage-box strong {
+  color: var(--light-text);
+  font-size: 1rem;
+}
+
+.stage-box small,
+.summary-cell span {
+  color: var(--light-text-muted);
+  font-size: 0.75rem;
+}
+
+.evidence-strip {
+  border-left: 4px solid var(--ubuntu-orange);
+  border-radius: 7px;
+  background: var(--surface-bg);
+  border-top: 1px solid var(--surface-border);
+  border-right: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+  padding: 0.8rem 1rem;
+  color: var(--light-text-soft);
+}
+
+.video-placeholder {
+  display: flex;
+  min-height: 17rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #c77a5b;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f1e8e1, #fff2e9);
+  color: var(--light-text);
+  text-align: center;
+}
+
+.probe-option {
+  position: relative;
+  min-height: 11rem;
+}
+
+.probe-option.selected {
+  border-color: var(--ubuntu-orange);
+  box-shadow: 0 0 0 2px rgba(233, 84, 32, 0.2);
+}
+
+.selected-label {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  color: var(--accent-ink-strong);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.controller-card {
+  min-height: 14rem;
+}
+
+.controller-card .result-line {
+  margin: 1rem 0;
+  color: var(--light-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.fail-card {
+  border-color: #d88d6c;
+}
+
+.pass-card {
+  border-color: #6ea987;
+}
+
+.pass-card .result-line {
+  color: #276c49;
+}
+
+.summary-cell {
+  min-height: 6rem;
+}
+
+/* Dense content slides: preserve the same visual language while keeping the
+   first authoring pass inside the 16:9 frame. */
+.compact-slide.slidev-layout {
+  padding: 1.35rem 1.65rem;
+}
+
+.compact-slide.slidev-layout h1 {
+  margin-bottom: 0.4em;
+  font-size: 2rem;
+}
+
+.compact-slide .ubuntu-window {
+  padding: 0;
+}
+
+.compact-slide .mt-12 {
+  margin-top: 1.5rem !important;
+}
+
+.compact-slide .mt-10 {
+  margin-top: 1.25rem !important;
+}
+
+.compact-slide .mt-8 {
+  margin-top: 1rem !important;
+}
+
+.compact-slide .mt-6 {
+  margin-top: 0.8rem !important;
+}
+
+.compact-slide .p-6 {
+  padding: 1rem !important;
+}
+
+.compact-slide .text-3xl {
+  font-size: 1.65rem !important;
+  line-height: 1.2 !important;
+}
+
+.compact-slide .text-2xl {
+  font-size: 1.28rem !important;
+  line-height: 1.25 !important;
+}
+
+.compact-slide .text-xl {
+  font-size: 1.05rem !important;
+  line-height: 1.35 !important;
+}
+
+.compact-slide .text-6xl {
+  font-size: 3.5rem !important;
+}
+
+.compact-slide .evidence-card,
+.compact-slide .probe-option,
+.compact-slide .controller-card {
+  padding: 0.8rem 0.9rem;
+}
+
+.compact-slide .controller-card {
+  min-height: 11rem;
+}
+
+.compact-slide .video-placeholder {
+  min-height: 13rem;
+}
+
+.readable-callout,
+.slidev-layout .ubuntu-window blockquote.readable-callout {
+  border-left-color: var(--ubuntu-orange) !important;
+  background: #fff6f0 !important;
+  color: var(--ubuntu-aubergine) !important;
+}
+
+/* Sparse conceptual/statement slide: the dark surface stays, but all
+   interface chrome disappears. */
+.statement-slide.slidev-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.statement-slide .ubuntu-window,
+.statement-slide .statement-window {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.statement-slide .statement {
+  max-width: 15ch;
+  margin: 0;
+  color: var(--ubuntu-aubergine);
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 1.08;
+  font-weight: 400;
+}
+
+.question-slide.slidev-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.question-slide .question-window {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.code-sequence-slide.slidev-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-sequence-window {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.code-terminal {
+  width: min(100%, 900px);
+}
+
+.terminal-body {
+  position: relative;
+  min-height: 16rem;
+  padding: 1.65rem 2rem 1.9rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.terminal-command,
+.terminal-output,
+.topic-annotation {
+  font-size: 1.35rem;
+  line-height: 1.55;
+}
+
+.terminal-command {
+  color: #ffcfbd;
+}
+
+.terminal-prompt {
+  color: var(--ubuntu-orange);
+  font-weight: 700;
+}
+
+.terminal-output {
+  margin: 0.1rem 0 0.85rem 1.8rem;
+  color: var(--text-main);
+}
+
+.topic-output {
+  margin-bottom: 0.4rem;
+}
+
+.topic-annotation {
+  margin-top: 0.8rem;
+  color: #ffb092;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Generic inspectable artefact surface for rqt graphs, TF trees, logs,
+   GUI captures, etc. Use this when the visual is evidence from the system but
+   it is not literally a terminal. */
+.system-view {
+  overflow: hidden;
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border);
+  border-radius: 12px;
+  box-shadow: var(--terminal-shadow);
+}
+
+.system-view-header {
+  min-height: 2.1rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--titlebar-border);
+  background: rgba(58, 32, 52, 0.76);
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.system-view-body {
+  padding: 1.1rem 1.25rem;
+}
+
+.tf-focus-window {
+  display: flex;
+  min-height: 21rem;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.25rem 2rem;
+  overflow: hidden;
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border);
+  border-radius: 12px;
+  box-shadow: var(--terminal-shadow);
+}
+
+.tf-observation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.75rem;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.tf-observation-label {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tf-topic {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+}
+
+.tf-present {
+  color: #a8ddad;
+  font-weight: 700;
+}
+
+.tf-chain {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(9rem, 1.2fr) minmax(8rem, 1.1fr) minmax(4rem, 0.55fr) minmax(6rem, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.tf-frame {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.4rem;
+  border: 2px solid #ffb092;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.tf-missing {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.tf-missing span {
+  color: #ffb092;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tf-gap-status {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid rgba(255, 176, 146, 0.55);
+  border-radius: 999px;
+}
+
+.tf-missing-line,
+.tf-observed-line {
+  position: relative;
+  width: 100%;
+  border-top: 3px dashed #ff8b72;
+  color: #ff8b72;
+}
+
+.tf-observed-line {
+  border-top-style: solid;
+  border-top-color: #ffcfbd;
+  color: #ffcfbd;
+}
+
+.tf-missing-line::after,
+.tf-observed-line::after {
+  position: absolute;
+  top: -0.43rem;
+  right: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  transform: rotate(45deg);
+  border-top: 0.2rem solid currentColor;
+  border-right: 0.2rem solid currentColor;
+  content: '';
+}
+
+.warrant-window {
+  padding-bottom: 1.5rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.warrant-symbol {
+  color: var(--ubuntu-aubergine-soft);
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.frame-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--ubuntu-aubergine);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.frame-pair span:first-child,
+.frame-pair span:last-child {
+  border: 1px solid var(--surface-border-strong);
+  border-radius: 8px;
+  background: var(--surface-bg);
+  padding: 0.6rem 0.8rem;
+}
+
+.frame-arrow {
+  color: var(--accent-ink);
+  font-size: 1.8rem;
+}
+
+.missing-tag {
+  display: inline-block;
+  border: 1px dashed var(--accent-ink);
+  border-radius: 999px;
+  background: var(--surface-accent-bg);
+  padding: 0.35rem 0.8rem;
+  color: var(--accent-ink-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Keep dark technical artefacts light-on-dark after ordinary slide text is
+ * moved back to aubergine. */
+.terminal-card,
+.terminal-card .terminal-body,
+.ubuntu-window.terminal-mode,
+.system-view,
+.tf-focus-window {
+  color: var(--text-main);
+}
+
+.ubuntu-window.terminal-mode h1,
+.ubuntu-window.terminal-mode h2,
+.ubuntu-window.terminal-mode h3,
+.ubuntu-window.terminal-mode h4,
+.ubuntu-window.terminal-mode p,
+.ubuntu-window.terminal-mode li,
+.ubuntu-window.terminal-mode td,
+.ubuntu-window.terminal-mode th,
+.ubuntu-window.terminal-mode blockquote,
+.ubuntu-window.terminal-mode strong {
+  color: var(--text-main);
+}
+
+/* Slide 8: a plain explanation with room between the two ideas. */
+.account-slide.slidev-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-window {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.account-slide .account-window h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.account-slide .account-window p {
+  margin: 0;
+  color: var(--light-text-soft);
+  font-size: 1.35rem;
+  line-height: 1.55;
+}
+
+/* Script-led deck: plain explanations, consistent evidence rows. */
+.simple-slide.slidev-layout {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2.5rem;
+}
+.simple-slide.slidev-layout h1 {
+  flex: none;
+  align-self: flex-start;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin: 0 0 1.25rem;
+  border-bottom-width: 2px;
+}
+.simple-slide .slide-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+.simple-slide p { margin: 0; font-size: 1.3rem; line-height: 1.45; }
+.simple-slide h2 { margin: 0 0 0.7rem; font-size: 1.5rem; font-weight: 500; }
+.simple-slide ul { margin: 0; font-size: 1.3rem; line-height: 1.7; }
+.simple-slide .plain-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.simple-slide.compact-body-slide .plain-columns section { display: grid; align-content: start; gap: 0.55rem; }
+.simple-slide.compact-body-slide .plain-columns h2 { margin: 0; }
+.simple-slide.compact-body-slide .plain-columns ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--light-text-soft);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.simple-slide.workflow-slide .workflow-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+.simple-slide.workflow-slide .workflow-intro section { display: grid; gap: 0.65rem; }
+.simple-slide.workflow-slide .workflow-intro h2 { margin: 0; font-size: 1.3rem; }
+.simple-slide.workflow-slide .workflow-intro p,
+.simple-slide.workflow-slide .workflow-steps { font-size: 1.05rem; line-height: 1.5; }
+.simple-slide.workflow-slide .workflow-steps { margin: 0; padding-left: 1.35rem; }
+.simple-slide.workflow-slide .workflow-steps li { margin-bottom: 0.45rem; }
+.system-diagram {
+  display: grid;
+  justify-items: stretch;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  gap: 0.4rem;
+}
+.system-diagram-block,
+.realisation-diagram-block,
+.experiment-diagram-part {
+  padding: 0.8rem 1.25rem;
+  text-align: center;
+}
+.system-diagram-block { text-align: left; }
+.system-diagram-block h2,
+.realisation-diagram-block h2,
+.experiment-diagram-part h2,
+.experiment-diagram-scope h2 {
+  margin: 0 0 0.35rem;
+  color: var(--ubuntu-aubergine);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.system-diagram-block p { margin: 0.16rem 0; font-size: 1.08rem; }
+.system-diagram-arrow,
+.realisation-diagram-arrow,
+.experiment-diagram-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ubuntu-aubergine);
+  line-height: 1.05;
+}
+.system-diagram-arrow span,
+.realisation-diagram-arrow span { font-size: 0.95rem; }
+.system-diagram-arrow strong,
+.realisation-diagram-arrow strong,
+.experiment-diagram-arrow strong { font-size: 1.35rem; font-weight: 500; }
+.system-diagram-arrow strong::before,
+.realisation-diagram-arrow strong::before,
+.experiment-diagram-arrow strong::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 0.8rem;
+  margin: 0.08rem auto -0.02rem;
+  background: var(--ubuntu-aubergine);
+}
+.system-diagram-question { text-align: left; font-size: 1.15rem !important; }
+.realisation-caption { text-align: center; font-size: 1.15rem !important; }
+.realisation-id {
+  width: min(100%, 860px);
+  margin: 0 auto 0.45rem;
+  color: var(--ubuntu-aubergine);
+  font: 500 1.02rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.realisation-diagram {
+  display: grid;
+  width: min(100%, 860px);
+  margin: 0 auto;
+  gap: 0.25rem;
+}
+.realisation-diagram-block { padding: 0.65rem 1.2rem; text-align: left; }
+.realisation-diagram-block h2 { margin-bottom: 0.25rem; }
+.realisation-diagram-block ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 1.03rem;
+  line-height: 1.4;
+}
+.realisation-diagram-block p { margin: 0; font-size: 1.05rem; }
+.realisation-diagram-arrow { min-height: 2rem; }
+.realisation-caption { margin-top: 0.45rem !important; }
+.experiment-diagram {
+  display: grid;
+  width: min(100%, 860px);
+  margin: 0 auto;
+  gap: 0.2rem;
+}
+.experiment-diagram-part { padding: 0.45rem 1rem; text-align: left; }
+.experiment-diagram-part p { margin: 0; font-size: 1.02rem; }
+.experiment-diagram-part ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.experiment-diagram-part h2,
+.experiment-diagram-scope h2 { margin-bottom: 0.2rem; }
+.experiment-diagram-arrow { min-height: 1.5rem; }
+.experiment-diagram-scope { padding: 0.2rem 0.05rem 0; }
+.experiment-diagram-scope p { margin: 0; font-size: 1rem; }
+.simple-slide .source-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+.simple-slide .source-columns > section { min-width: 0; }
+.simple-slide .source-columns .source-code { box-shadow: none; border-radius: 5px; }
+.simple-slide .source-slide { gap: 0.65rem; }
+.simple-slide .source-columns h2 { font-size: 1.15rem; margin: 0 0 0.65rem; }
+.simple-slide .source-columns p,
+.simple-slide .source-facts { font-size: 1.05rem; line-height: 1.35; }
+.simple-slide .source-columns .slidev-code {
+  font-size: 0.77rem !important;
+  line-height: 1.18 !important;
+  padding: 0.8rem !important;
+}
+.simple-slide .source-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+.simple-slide .source-facts dt { font-weight: 500; }
+.simple-slide .source-facts dd { margin: 0 0 0.45rem; }
+.simple-slide .trace-rows {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.85rem 1.2rem;
+  align-items: baseline;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.simple-slide .trace-rows dt { font-weight: 500; }
+.simple-slide .trace-rows dd { margin: 0; }
+.simple-slide .account-rows {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 1rem 1.75rem;
+  margin: 0;
+  align-items: baseline;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.simple-slide .account-rows dt { font-weight: 500; color: var(--ubuntu-aubergine); }
+.simple-slide .account-rows dd { margin: 0; color: var(--light-text-soft); }
+.simple-slide .inspection-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.simple-slide .inspection-pair .terminal-body {
+  min-height: 0;
+  padding: 1.2rem 1.25rem 1.4rem;
+}
+.simple-slide .inspection-pair .terminal-command,
+.simple-slide .inspection-pair .terminal-output { font-size: 1.05rem; }
+.simple-slide .inspection-pair .terminal-output { margin-left: 1rem; }
+.simple-slide .inspection-pair .topic-annotation { font-size: 0.95rem; }
+.simple-slide .tf-inspection { display: grid; gap: 0.7rem; }
+.simple-slide .tf-command {
+  padding: 0.8rem 1rem;
+  color: #ffcfbd;
+  font: 0.88rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.simple-slide .tf-graph {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+.simple-slide .tf-branch { display: grid; justify-items: center; gap: 0.15rem; }
+.simple-slide .tf-branch span {
+  padding: 0.45rem 0.55rem;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 0.4rem;
+  font: 0.88rem ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.simple-slide .tf-branch i { color: #ffb092; font-style: normal; }
+.simple-slide table {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.12rem;
+}
+.simple-slide th { background: transparent; font-weight: 500; border-bottom: 1px solid var(--surface-border-strong); }
+.simple-slide td { font-weight: 400; }
+.simple-slide td, .simple-slide th { padding: 0.55rem 0.65rem; line-height: 1.35; }
+.simple-slide tr:last-child td { border-bottom: 0; }
+.simple-slide .provenance, .simple-slide .production-pending, .simple-slide .prepared-label {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--light-text-soft);
+}
+.simple-slide .production-pending, .simple-slide .pending-inline { color: var(--accent-ink-strong); }
+.simple-slide .prepared-label { margin-bottom: -0.75rem; }
+.simple-slide pre.demo-terminal {
+  margin: 0;
+  padding: 1.4rem 1.65rem;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: none;
+  background: var(--terminal-bg) !important;
+  color: var(--text-main) !important;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.simple-slide .retention-card {
+  background: #fff !important;
+  color: var(--ubuntu-aubergine) !important;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+.simple-slide.retention-slide .slide-content { gap: 0.6rem; padding-top: 0.8rem; }
+.simple-slide.retention-slide .retention-card { margin: 0.8rem 0 0.25rem; }
+.simple-slide.retention-slide .retention-notes { display: grid; gap: 0.3rem; }
+.simple-slide.retention-slide .retention-notes .provenance { line-height: 1.3; }
+.simple-slide.quiet-question .slide-content { align-items: center; text-align: center; }
+.simple-slide.quiet-question p { font-size: 2.35rem; line-height: 1.4; }
+.simple-slide.title-slide { justify-content: center; }
+.simple-slide.title-slide h1 { font-size: 2.6rem; margin-top: 5rem; }
+.simple-slide.title-slide .slide-content { justify-content: flex-start; }
+.simple-slide.title-slide .title-affiliation-logo {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+}
+.simple-slide.plain-account .slide-content { gap: 2.5rem; }
+.simple-slide .spaced-lines { display: flex; flex-direction: column; gap: 1.75rem; }
+.simple-slide .spaced-lines p { font-size: 1.65rem; }
+.simple-slide .understanding-map { text-align: center; font-size: 1.25rem; }
+.simple-slide .understanding-map span { margin: 0 3rem; }
+.simple-slide .understanding-map p { font-size: 1.6rem; }
+.simple-slide .map-connectors { color: var(--surface-border-strong); line-height: 1.3; }
+.simple-slide .frame-line { font-family: ui-monospace, monospace; font-size: 2rem; }
+.simple-slide.structure-slide .slide-content { gap: 0.8rem; }
+.simple-slide.structure-slide .structure-chain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--ubuntu-aubergine);
+}
+.simple-slide.structure-slide .structure-facts { display: grid; gap: 0.65rem; }
+.simple-slide.structure-slide .structure-facts p { font-size: 1.15rem; }
+.simple-slide.structure-slide .structure-boundary { font-size: 1.1rem; }
+.simple-slide .timing-diagram { width: 75%; margin: 0 auto; text-align: center; font-size: 1rem; }
+.simple-slide .buffer-line { border-top: 3px solid var(--ubuntu-aubergine-soft); margin: 0.6rem 0 0.15rem; }
+.simple-slide .unknown-result { font-size: 3rem; }
+.simple-slide .frontier-line { border-top: 1px solid var(--surface-border-strong); padding-top: 0.75rem; font-size: 1.05rem; }
+.simple-slide .signup-placeholder { display: flex; width: 12rem; height: 12rem; align-items: center; justify-content: center; flex-direction: column; border: 1px dashed var(--surface-border-strong); text-align: center; font-size: 1.15rem; }
+.simple-slide .signup-placeholder small { margin-top: 0.75rem; color: var(--light-text-soft); }
+.simple-slide .next-question { color: var(--accent-ink-strong); }
+/* Preserve the existing observation/relationship comparison. */
+.simple-slide.warrant-slide .slide-content { display: block; padding-top: 1.5rem; }
+
+/* Saved goal evidence uses dark text on the light card surface. */
+.slidev-layout pre.saved-goal-record {
+  color: var(--light-text) !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Recurring summaries: leave room for all six questions on one slide. */
+.simple-slide.summary-slide .account-rows {
+  font-size: 1.08rem;
+  gap: 0.65rem 1.5rem;
+  line-height: 1.35;
+}
+.simple-slide.summary-slide .slide-content { gap: 0.85rem; }
+
+/* CSRC case illustrations */
+.robot-scene {
+  width: 62%;
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+}
+
+.robot-crop {
+  position: relative;
+  width: min(100%, 395px);
+  aspect-ratio: 800 / 730;
+  overflow: hidden;
+  background: #fdfdfd;
+}
+
+.robot-crop img {
+  position: absolute;
+  left: -57.5%;
+  top: -108.22%;
+  width: 232.5%;
+  max-width: none;
+}
+
+.arena-ball {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: #ff8100;
+  mix-blend-mode: multiply;
+}
+.ball-one { left: 15.9%; top: 59.5%; width: 3.3%; }
+.ball-two { left: 28.9%; top: 88.8%; width: 4%; }
+.ball-three { left: 63.9%; top: 93.6%; width: 3%; }
+
+.robot-scene figcaption,
+.csrc-diagram figcaption {
+  color: var(--light-text-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.csrc-diagram {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+.csrc-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.camera-view {
+  display: grid;
+  gap: .6rem;
+  justify-items: center;
+  width: min(40%, 320px);
+}
+.camera-frame {
+  width: 100%;
+  aspect-ratio: 1.8;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid #282126;
+}
+.target {
+  position: relative;
+  display: block;
+  width: 64px;
+  aspect-ratio: 1;
+}
+.target::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  background: #ff8100;
+  border: 2px solid #282126;
+  border-radius: 50%;
+}
+.target.detected { border: 3px solid #258735; border-radius: 50%; }
+.target.slight::before { border-radius: 54% 46% 55% 45%; }
+.target.distorted::before {
+  clip-path: polygon(0 15%, 25% 6%, 57% 0, 94% 12%, 100% 39%, 77% 61%, 69% 100%, 27% 92%, 35% 65%, 0 54%);
+}
+.target.more-distorted::before {
+  clip-path: polygon(0 28%, 28% 3%, 69% 0, 100% 21%, 77% 46%, 58% 49%, 61% 77%, 34% 93%, 12% 73%);
+}
+.csrc-step {
+  padding: .65rem .85rem;
+  border: 1px solid var(--surface-border-strong);
+  border-radius: 5px;
+  background: var(--surface-bg-strong);
+  text-align: center;
+}
+.csrc-trace {
+  text-align: center;
+  color: var(--accent-ink);
+}
