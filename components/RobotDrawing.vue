@@ -11,7 +11,7 @@ defineProps({
   <figure class="robot-scene">
     <div class="robot-crop">
       <img
-        :src="`${base}${camera}.png`"
+        :src="`${base}${camera}-v2.png`"
         :alt="`Hand-drawn reconstruction of the competition robot with its ${camera}`"
       >
       <span class="arena-ball ball-one" aria-hidden="true"></span>

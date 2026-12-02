@@ -1,232 +1,143 @@
 ---
-title: Restoring a known-working system
+title: "What counts as a fix? Early analysis from one robotics interview"
 theme: default
-class: simple-slide title-slide
+layout: default
+class: talk cover
 transition: none
+duration: 10min
 monaco: false
 drawings:
   persist: false
 ---
 
-# Restoring a known-working system
+<div class="cover-event">CSRC · 2 December 2026</div>
 
-<div class="slide-content">
-<p>Patrick Robinson<br>CSRC · 2 December 2026</p>
-</div>
+# What counts as a fix? <span class="cover-subtitle">Early analysis from one robotics interview</span>
 
-<img class="title-affiliation-logo" src="/uwe-logo.svg" alt="UWE Bristol" />
-
----
-class: simple-slide quiet-question
----
-
-<div class="slide-content">
-<p>When one part of a working robot changes,<br>what can you still rely on?</p>
-</div>
-
----
-class: simple-slide
----
-
-# The interview study
-
-<div class="slide-content">
-<p>How practitioners describe episodes of robot integration</p>
-<p>A preliminary reading of one episode from P11’s interview</p>
-</div>
+<p class="author">Patrick Robinson</p>
+<img class="affiliation" src="/uwe-logo.svg" alt="UWE Bristol">
 
 <!--
-Introduce the interview study and the analysis in your own words. Explain that the drawings are your reconstruction from the interview account. In the analysis, move between what P11 recalled doing and what you noticed in the way they described it.
+0:00–0:20. My starting point was reuse. A modular robot lets you replace one component and keep the others. But what if one of the parts you keep was relying on something about the part you replaced? I wanted to understand how people doing integration work figure that out.
 -->
 
 ---
-class: simple-slide quiet-question
+class: talk
 ---
 
-<div class="slide-content">
-<p>One robot, one goal, one change.</p>
+# RQ1
+
+<div class="centre-block">
+<p class="big-question">How do integrators construct and maintain working understandings of behaviour in distributed robotics systems?</p>
+<p class="study-intro">Semi-structured interviews about robot integration</p>
 </div>
 
 <!--
-I had unconsciously “demoted” the student’s account. The small project and bounded task gave me a clear example. I can use it to ask more direct questions of technically and organisationally complex episodes elsewhere in the dataset.
+0:20–1:20. I ask people to walk me through an episode of robot integration. I initially gave this student’s account less weight than the industry interviews. Then I realised what its scale let me follow: one robot, one goal, one change.
 -->
 
 ---
-class: simple-slide
+class: talk scenario
 ---
 
 # The scenario
 
-<div class="slide-content">
-<RobotDrawing camera="webcam" caption="Original webcam" />
+<div class="spread">
+<div class="scene-copy">
+<h2>The robot worked with the webcam</h2>
+<p>Its task was to find and pick up coloured ping-pong balls.</p>
+</div>
+<RobotDrawing camera="webcam" caption="Reconstruction from P11’s interview" />
 </div>
 
 <!--
-A competition robot needs to detect and pick up coloured balls. The drawing is my reconstruction from P11’s account.
+1:20–2:00. Point out the low-mounted webcam on the front of the competition robot. With this camera the robot could detect the balls. That experience gave P11 a point of comparison.
 -->
 
 ---
-class: simple-slide
+class: talk scenario
 ---
 
 # The scenario
 
-<div class="slide-content">
-<RobotDrawing camera="phone" caption="Swapped for an iPhone" />
+<div class="spread">
+<div class="scene-copy">
+<h2>The switch<br>to an iPhone</h2>
+<p>Curious about an upgrade, the student tried their phone.</p>
+<p v-click class="observation">The robot stopped detecting the balls.</p>
+</div>
+<RobotDrawing camera="phone" caption="Reconstruction from P11’s interview" />
 </div>
 
 <!--
-P11 described trying the iPhone out of curiosity, as an “upgrade”.
+2:00–3:00. The change began out of curiosity. Point to the phone in the same mounting position. Ask “And what did they see?” Pause, then click. P11 noticed because the visualiser stopped drawing green circles around the balls.
 -->
 
 ---
-class: simple-slide
+class: talk analysis
 ---
 
-# And what did they see?
+# The analysis
 
-<div class="slide-content">
-<figure class="csrc-diagram">
-  <div class="csrc-row">
-    <div class="camera-view"><div class="camera-frame"><span class="target detected"></span></div><span>Original webcam</span></div>
-    <div class="camera-view"><div class="camera-frame"><span class="target"></span></div><span>iPhone</span></div>
-  </div>
-  <figcaption>Reconstruction of the visualiser</figcaption>
-</figure>
+<h2>What did detection depend on?</h2>
+<div class="detection-table" role="table" aria-label="Illustrative paths through the detector">
+<div class="detect-row labels" role="row"><span role="columnheader">Physical object</span><span role="columnheader">After colour filtering</span><span role="columnheader">After shape checking</span></div>
+<div class="detect-row" role="row"><span role="cell"><i class="sample ball"></i>Round ball</span><span role="cell"><i class="sample"></i>Round region</span><span role="cell"><i class="sample ring"></i>Target detected</span></div>
+<div class="detect-row" role="row"><span role="cell"><i class="sample ball"></i>Same ball</span><span role="cell"><i class="sample broken"></i>Partial region</span><span role="cell">No target for planning</span></div>
 </div>
+<p class="footnote">For a ball to become a target, its image had to leave a sufficiently round orange region after filtering.</p>
 
 <!--
-The visualiser drew green circles around detected balls. After the change, there were no green circles. Pause before explaining why.
+3:00–4:30. How did something in the environment become a target the robot could act on? Read across each row. P11 recalled adjusting HSV thresholds and colour ranges. With reflections or shadows the filter could pass a different outline to the shape check. Where can variation produce a categorical change? Floor reflectivity can vary by degrees, but a target either reaches planning or drops out. These shapes are illustrative. The shape check had always depended on how the camera saw the arena. With the webcam, that dependency was easy to miss. So if we wanted detection back, what should we change?
 -->
 
 ---
-class: simple-slide
+class: talk closing
 ---
 
-# What did detection depend on?
+# I asked whose fault it was. P11 told me how they found out.
 
-<div class="slide-content">
-<figure class="csrc-diagram">
-  <div class="csrc-row">
-    <div class="camera-view"><span class="target"></span><span>Round ball</span></div>
-    <div class="camera-view"><span class="target distorted"></span><span>Orange region after filtering</span></div>
-  </div>
-  <figcaption>Schematic view of what the shape check receives</figcaption>
-</figure>
-<p class="csrc-trace">A dependency that became visible through something breaking.</p>
+<div class="dialogue">
+<div><span>My question</span><p>“How do you decide whose fault it is in the system?”</p></div>
+<div v-click><span>P11</span><p>“the way we found out was ... swapping the cameras”</p></div>
+<div v-after><span>P11</span><p>“with this camera, the rest of the algorithm works. With this one, it doesn’t.”</p></div>
 </div>
 
 <!--
-P11 described tweaking thresholds and colour ranges. Shadows and reflections changed the orange region in the camera data. The shape check depended on the region being sufficiently circular.
+4:30–7:00. Read my question. Pause, then click to reveal P11’s reply. I was asking how they decided which part ought to change. At first I felt I hadn’t got a clear answer. Reading it back, I realised what swapping the cameras had settled for them. They knew this algorithm had worked with the webcam. When I asked about changing the shape check, they explained why they had left it alone. The reflections varied with camera position. How many different shapes would it have to accept?
+
+The failure depended on the camera, the reflections and what the shape check expected. But only one thing had changed since it worked. I started wondering what that does to the way people describe a fault.
 -->
 
 ---
-class: simple-slide
+class: talk
 ---
 
-# How did something in the environment become a target the robot could act on?
+# A hypothesis to take to the other interviews
 
-<div class="slide-content">
-<div class="csrc-row" aria-label="Perception stages in order">
-  <span class="csrc-step">Camera data</span><span>→</span>
-  <span class="csrc-step">Colour filtering</span><span>→</span>
-  <span class="csrc-step">Shape checking</span><span>→</span>
-  <span class="csrc-step">Targets for planning</span>
-</div>
+<div class="centre-block">
+<p class="big-question">When does ‘it stopped working when we changed the camera’ become ‘the camera is where the issue lies’?</p>
+<p class="big-question">When does getting back to “how it worked before” count as a fix?</p>
 </div>
 
 <!--
-Each stage changes what the next stage has available. That is one way the camera and the environment are coupled to the robot’s control.
+7:00–9:20. In an iterative workflow, each experiment gives you a before and an after. A camera swap can expose a sensing dependency that was there all along. Swapping back can localise the failure even while attribution is open. Should the colour filter cope with the new image? Should the shape check accept more shapes? My hypothesis is that this way of working can favour accounts of fault localisation. Once the previous behaviour becomes the measure of a fix, you can have good grounds to stop there.
+
+I started out thinking this small project might tell me less. Now it’s changed what I’ll listen for in the larger ones. When someone says “it worked until we added this”, how does that shape what they investigate, what they change and what they leave alone?
 -->
 
 ---
-class: simple-slide
+class: talk appendix
 ---
 
-# Where can variation produce a categorical change?
+# Appendix
 
-<div class="slide-content">
-<figure class="csrc-diagram">
-  <div class="csrc-row" role="img" aria-label="Four orange regions become less circular. The first two have green detection rings.">
-    <span class="target detected"></span><span class="target detected slight"></span><span class="target distorted"></span><span class="target more-distorted"></span>
-  </div>
-  <figcaption>Illustration of how detection can disappear as the input varies by degrees</figcaption>
-</figure>
+<div class="centre-block">
+<h2>Data turns into control.</h2>
+<div class="loop">Environment &nbsp;→&nbsp; Sensing &nbsp;→&nbsp; Perception &nbsp;→&nbsp; Planning &nbsp;→&nbsp; Control &nbsp;→&nbsp; Motion</div>
+<p class="return-path">Robot motion changes what the camera sees.</p>
 </div>
 
 <!--
-Use variation in floor reflectivity as an example. These shapes and the point where detection drops out are illustrative.
--->
-
----
-class: simple-slide
----
-
-# How did the participant understand what was happening?
-
-<div class="slide-content">
-<div class="plain-columns">
-  <section><h2>My question</h2><p>“How do you decide whose fault it is in the system?”</p></section>
-  <section><h2>P11’s reply</h2><p>“the way we found out was ... swapping the cameras”</p></section>
-</div>
-<div class="csrc-row" v-click>
-  <span class="csrc-step">Camera data</span><span>←</span>
-  <span class="csrc-step">Colour filtering</span><span>←</span>
-  <span class="csrc-step">Shape checking</span><span>←</span>
-  <span class="csrc-step">Missing green circles</span>
-</div>
-<p class="csrc-trace" v-after>“A stand-in for upstream integrity”</p>
-</div>
-
-<!--
-I was asking about responsibility. P11 explained how they knew where to look. The visualiser let them check back towards the camera change. P11 could imagine a limit to that observation, where both cameras produced circles but the system only worked with one.
--->
-
----
-class: simple-slide
----
-
-# The system as it worked before
-
-<div class="slide-content">
-<div class="csrc-row"><span class="target detected" role="img" aria-label="Orange ball with a green detection ring"></span></div>
-<p>“‘The system as it worked before’ can become a target shaping later decisions.”</p>
-</div>
-
-<!--
-The change began as exploration. P11 recognised the assumption in the shape check and gave a practical reason to leave it alone. Reflections varied with camera position, so changing the logic would involve more shapes and uncertainty. Use that detail to explain how getting the known-working behaviour back could guide which changes were worth making.
--->
-
----
-class: simple-slide quiet-question
----
-
-<div class="slide-content">
-<p>What becomes easier to see,<br>that I might not have seen otherwise?</p>
-</div>
-
-<!--
-Return to the bounded student case and ask what this way of looking makes visible in larger projects. If mentioning P09, present the teleoperation comparison as a recollection awaiting close reading.
--->
-
----
-class: simple-slide
----
-
-# Appendix · Data turns into control
-
-<div class="slide-content">
-<div class="csrc-row">
-  <span class="csrc-step">Arena</span><span>→</span>
-  <span class="csrc-step">Sensing</span><span>→</span>
-  <span class="csrc-step">Perception</span><span>→</span>
-  <span class="csrc-step">Planning</span><span>→</span>
-  <span class="csrc-step">Control</span><span>→</span>
-  <span class="csrc-step">Robot motion</span>
-</div>
-<p class="csrc-trace">↳ Robot motion changes what the camera sees ↲</p>
-</div>
-
-<!--
-Return to the physical loop and explain where data turns into control.
+Optional discussion. Robotics gives us a tangible setting in which sensing, interpretation and physical action depend on one another. A local improvement can undermine the task the whole arrangement exists to perform.
 -->
