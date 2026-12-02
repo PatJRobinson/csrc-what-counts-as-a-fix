@@ -81,7 +81,7 @@ class: talk analysis
 
 <h2>What did the visualiser show?</h2>
 <figure class="visualiser-comparison">
-<img src="/visualiser.svg" alt="With the webcam, green circles mark the orange balls. With the iPhone, the balls are visible but the circles are gone.">
+<img src="./assets/visualiser.svg" alt="Green circles mark the orange balls in the webcam view. The iPhone view shows cast shadows and orange reflections on the floor, with no detection circles.">
 <figcaption>Schematic reconstruction from P11’s account</figcaption>
 </figure>
 

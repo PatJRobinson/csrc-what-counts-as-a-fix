@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 290" role="img" aria-labelledby="title desc">
+  <title id="title">Visualiser before and after the camera swap</title>
+  <desc id="desc">Green detection circles surround the balls in the webcam view. In the iPhone view each ball casts a grey shadow and a fading orange reflection on the floor. There are no detection circles.</desc>
+  <defs>
+    <g id="window" stroke="#362e32" stroke-width="2" stroke-linejoin="round">
+      <path fill="white" d="M12 6 Q6 6 6 13 L5 211 Q5 218 13 219 L375 218 Q383 218 383 211 L382 14 Q382 7 374 7 Z"/>
+      <path fill="none" d="M6 32 Q157 31 382 33"/>
+      <g fill="none" stroke-width="1.5">
+        <circle cx="21" cy="20" r="3"/><circle cx="33" cy="20" r="3"/><circle cx="45" cy="20" r="3"/>
+      </g>
+    </g>
+    <g id="balls" fill="#ff8100" stroke="#362e32" stroke-width="2">
+        <path d="M94 152 C93 140 102 130 115 130 C128 129 138 139 138 151 C139 164 129 175 116 175 C103 175 94 165 94 152Z"/>
+        <path d="M245 96 C245 87 252 81 260 81 C269 81 276 87 276 96 C276 104 269 112 260 112 C251 112 245 106 245 96Z"/>
+    </g>
+    <linearGradient id="reflection" x2="0" y2="1">
+      <stop offset="0" stop-color="#ed882d" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#ffae65" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffc997" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".25" cy=".52" r=".75">
+      <stop stop-color="#514957" stop-opacity=".54"/>
+      <stop offset=".64" stop-color="#69606b" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#8e8790" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(5 6)">
+    <use xlink:href="#window"/>
+    <use xlink:href="#balls"/>
+    <g fill="none" stroke="#367548" stroke-width="3">
+      <circle cx="116" cy="152" r="29"/><circle cx="260" cy="96" r="22"/>
+    </g>
+  </g>
+  <g transform="translate(428 6)">
+    <use xlink:href="#window"/>
+    <g fill="url(#shadow)">
+      <ellipse cx="146" cy="167" rx="48" ry="9" transform="rotate(-12 146 167)"/>
+      <ellipse cx="280" cy="107" rx="32" ry="6" transform="rotate(-12 280 107)"/>
+    </g>
+    <g fill="url(#reflection)">
+      <ellipse cx="116" cy="190" rx="21" ry="16"/>
+      <ellipse cx="260" cy="122" rx="15" ry="11"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
+      <path d="M92 188 L119 188 M113 194 L139 194 M244 123 L262 123"/>
+    </g>
+    <use xlink:href="#balls"/>
+  </g>
+  <g fill="#332333" font-family="sans-serif" font-size="23" text-anchor="middle">
+    <text x="199" y="262">Original webcam</text>
+    <text x="622" y="262">iPhone</text>
+  </g>
+</svg>
