@@ -8,7 +8,7 @@ Excerpts beneath each slide refer to *P11 — Restoring a known-working system* 
 
 - Camera swap · what did the software rely on?
 
-  Start with reuse. A modular robot lets you swap a camera and keep the software. What if that software depended on something about the old camera that nobody had needed to spell out?
+  Start with reuse. A modular robot lets you swap a camera and keep the software. But robots are highly coupled to the physical environment. What if that software depended on something about the old camera that nobody had needed to spell out?
 - One interview · what counted as working again?
 
   Introduce this as an early reading of one interview. I’m interested in how the person doing the swap worked out what counted as getting the robot working again.
