@@ -39,6 +39,11 @@ blockquote {
 blockquote p { margin: 0; }
 details { border-top: 1px solid #dacaca; margin-top: 2rem; padding-block: 1rem; }
 summary { cursor: pointer; }
+.cues { padding-inline-start: 0; list-style: none; }
+.cue { margin: 0; padding: 0; border: 0; }
+.cue > summary { color: inherit; font-size: inherit; }
+.cue > summary::marker { color: #a33d1c; }
+.cue > p { margin: .35em 0 .65em 1em; font-size: .8em; }
 nav {
   display: flex;
   justify-content: center;
