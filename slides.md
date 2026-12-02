@@ -81,12 +81,12 @@ class: talk analysis
 
 <h2>What did the visualiser show?</h2>
 <figure class="visualiser-comparison">
-<img src="./assets/visualiser.svg" alt="Green circles mark the orange balls in the webcam view. The iPhone view shows cast shadows and orange reflections on the floor, with no detection circles.">
+<img src="./assets/visualiser.svg" alt="Sharp green rings mark two soft orange patches in the webcam view. The iPhone shows a highlight, shadows and floor reflections, with no detection rings.">
 <figcaption>Schematic reconstruction from P11’s account</figcaption>
 </figure>
 
 <!--
-2:40–3:00. P11 could see which balls the robot had detected because the visualiser drew a green circle around each target. With the iPhone those circles disappeared. What had the detector been relying on?
+2:40–3:00. In P11’s account, the webcam picked up less of what the light was doing. That helped here. The colour filter still produced a roughly round patch of orange. The sharp green ring was drawn by the software when it detected a target. With the iPhone those rings disappeared. What had the detector been relying on?
 -->
 
 ---
