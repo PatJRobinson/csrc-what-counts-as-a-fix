@@ -8,6 +8,8 @@ The reader shows one slide’s timing, speaking cues, and memo excerpts at a tim
 
 In the repository’s **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Push to `main` to publish both views. You can also run **Deploy slides and speaker notes** from the Actions tab.
 
+If the **Read Pages settings** step fails with `HttpError: Not Found`, check the [repository’s Pages settings](https://github.com/PatJRobinson/csrc-what-counts-as-a-fix/settings/pages). Once **GitHub Actions** is selected as the source, rerun the failed workflow.
+
 ## Edit and preview
 
 Edit the deck in `slides.md` and the reader text in `speaker-notes.md`. Keep one numbered heading per slide in the existing `## 1 · Title · Timing` format.
