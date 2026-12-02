@@ -9,7 +9,7 @@ function renderSlideBody(body) {
   const [cues, ...memo] = source.split(/\n\n(?=\*\*Memo)/)
   const notes = []
   const remainder = cues.replace(/^- (.+)\n\n((?:  .+\n)*  .+)$/gm, (_, cue, detail) => {
-    notes.push(`<li><details class="cue">
+    notes.push(`<li><details class="cue" open>
     <summary>${md.renderInline(cue)}</summary>
     ${md.render(detail.replace(/^  /gm, ''))}
   </details></li>`)
