@@ -4,6 +4,7 @@ theme: default
 layout: default
 class: talk cover
 transition: none
+routerMode: hash
 duration: 10min
 monaco: false
 drawings:
@@ -81,7 +82,7 @@ class: talk analysis
 
 <h2>What did the visualiser show?</h2>
 <figure class="visualiser-comparison">
-<img src="./assets/visualiser.svg" alt="Sharp green rings mark two soft orange patches in the webcam view. The iPhone shows softly shaded orange balls, faint floor shadows and reflections, and no detection rings.">
+<img src="/visualiser.svg" alt="Sharp green rings mark two soft orange patches in the webcam view. The iPhone shows softly shaded orange balls, faint floor shadows and reflections, and no detection rings.">
 <figcaption>Schematic reconstruction from P11’s account</figcaption>
 </figure>
 

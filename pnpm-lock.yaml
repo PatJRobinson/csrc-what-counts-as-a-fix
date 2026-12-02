@@ -20,6 +20,10 @@ importers:
       vue:
         specifier: ^3.5.29
         version: 3.5.31(typescript@5.9.3)
+    devDependencies:
+      markdown-it:
+        specifier: 14.1.1
+        version: 14.1.1
 
 packages:
 
