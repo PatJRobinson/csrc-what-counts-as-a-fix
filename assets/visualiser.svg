@@ -15,7 +15,7 @@
       <stop offset=".72" stop-color="#eb832e"/>
       <stop offset="1" stop-color="#ba622a"/>
     </radialGradient>
-    <g id="balls" fill="url(#matte-orange)" stroke="#362e32" stroke-width="2">
+    <g id="balls" fill="url(#matte-orange)" stroke="#ba622a" stroke-width=".4" stroke-opacity=".45">
         <path d="M94 152 C93 140 102 130 115 130 C128 129 138 139 138 151 C139 164 129 175 116 175 C103 175 94 165 94 152Z"/>
         <path d="M245 96 C245 87 252 81 260 81 C269 81 276 87 276 96 C276 104 269 112 260 112 C251 112 245 106 245 96Z"/>
     </g>
@@ -26,6 +26,12 @@
       <path fill="#e99a43" d="M-9 -22 H8 V-19 H14 V-16 H18 V-11 H21 V-5 H22 V7 H19 V13 H15 V17 H10 V20 H5 V22 H-8 V20 H-14 V16 H-18 V11 H-21 V5 H-22 V-7 H-19 V-13 H-15 V-17 H-9Z"/>
       <path fill="#e68c32" d="M-18 3 H-9 V7 H2 V5 H11 V0 H20 V7 H18 V13 H14 V16 H9 V19 H4 V21 H-7 V19 H-13 V15 H-17 V10 H-20 V4Z"/>
     </g>
+    <linearGradient id="floor-shade" gradientUnits="userSpaceOnUse" x1="135" y1="170" x2="365" y2="40">
+      <stop stop-color="#fff"/>
+      <stop offset=".42" stop-color="#fcfbfa"/>
+      <stop offset=".78" stop-color="#eceae9"/>
+      <stop offset="1" stop-color="#e1dfdf"/>
+    </linearGradient>
     <linearGradient id="reflection" x2="0" y2="1">
       <stop offset="0" stop-color="#ed882d" stop-opacity=".72"/>
       <stop offset=".5" stop-color="#ffae65" stop-opacity=".38"/>
@@ -47,6 +53,7 @@
   </g>
   <g transform="translate(428 6)">
     <use xlink:href="#window"/>
+    <path fill="url(#floor-shade)" d="M7 33 Q157 32 381 34 L382 211 Q382 217 375 217 L13 218 Q6 217 6 211Z"/>
     <g fill="url(#shadow)">
       <ellipse cx="146" cy="167" rx="48" ry="9" transform="rotate(-12 146 167)"/>
       <ellipse cx="280" cy="107" rx="32" ry="6" transform="rotate(-12 280 107)"/>
