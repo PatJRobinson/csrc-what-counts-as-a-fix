@@ -70,7 +70,23 @@ class: talk scenario
 </div>
 
 <!--
-2:00–3:00. The change began out of curiosity. Point to the phone in the same mounting position. Ask “And what did they see?” Pause, then click. P11 noticed because the visualiser stopped drawing green circles around the balls.
+2:00–2:40. The change began out of curiosity. Point to the phone in the same mounting position. Ask “And what did they see?” Pause, then click.
+-->
+
+---
+class: talk analysis
+---
+
+# The scenario
+
+<h2>What did the visualiser show?</h2>
+<figure class="visualiser-comparison">
+<img src="/visualiser.svg" alt="With the webcam, green circles mark the orange balls. With the iPhone, the balls are visible but the circles are gone.">
+<figcaption>Schematic reconstruction from P11’s account</figcaption>
+</figure>
+
+<!--
+2:40–3:00. P11 could see which balls the robot had detected because the visualiser drew a green circle around each target. With the iPhone those circles disappeared. What had the detector been relying on?
 -->
 
 ---

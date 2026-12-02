@@ -1664,6 +1664,9 @@ a.button:hover {
 .scenario .robot-crop { width: 100%; max-width: 515px; }
 .scenario figcaption, .talk .footnote { font-size: 15px; color: #675b62; }
 .analysis h2 { margin: 48px 0 30px; }
+.visualiser-comparison { margin: 0; }
+.visualiser-comparison img { display: block; width: 100%; }
+.visualiser-comparison figcaption { text-align: center; color: #675b62; font-size: 15px; }
 .detect-row { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; border-bottom: 1px solid #d4cbcf; }
 .detect-row > span { display: flex; align-items: center; gap: 14px; min-height: 84px; font-size: 21px; }
 .detect-row.labels > span { min-height: 43px; font-size: 17px; color: #66545e; }
